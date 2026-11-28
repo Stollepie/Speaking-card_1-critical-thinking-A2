@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lea’s Choice · A2 Key Speaking</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #121b2c;
+  --muted: #4a5667;
+  --line: #dbe1eb;
+  --accent: #2546c4;
+  --paper: #f4f6fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+main { width: min(1040px, calc(100% - 40px)); margin: 36px auto 64px; }
+.hero { padding: clamp(24px, 5vw, 56px); border-radius: 24px; background: #121b2c; color: white; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.eyebrow { font-size: .76rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; color: #c4d2ff; }
+.deadline { border: 1px solid #596b90; border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+h1, h2, p { margin: 0; }
+h1 { margin: 12px 0 16px; font-size: clamp(3rem, 8vw, 5.6rem); line-height: .99; letter-spacing: -.075em; }
+.hero p { max-width: 68ch; color: #e0e6f5; font-size: 1.06rem; }
+fieldset { border: 0; margin: 28px 0 0; padding: 0; min-width: 0; }
+legend, h2 { font-size: 1.42rem; font-weight: 750; letter-spacing: -.035em; }
+legend { margin-bottom: 10px; padding: 0; }
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.offer {
+  display: flex; flex-direction: column; gap: 12px; background: white;
+  border: 2px solid var(--line); border-radius: 18px; padding: clamp(18px, 3vw, 28px); cursor: pointer;
+}
+.offer:hover { border-color: #8194dd; }
+.offer:has(input:checked) { background: #edf1ff; border-color: var(--accent); }
+.offer:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.offer-top { display: flex; justify-content: space-between; align-items: center; }
+.letter { background: #e9eeff; color: var(--accent); border-radius: 9px; padding: 2px 11px; font-weight: 800; }
+input { accent-color: var(--accent); width: 21px; height: 21px; margin: 0; cursor: pointer; }
+.offer-title { font-size: 1.25rem; font-weight: 750; line-height: 1.25; }
+.offer-copy { color: var(--muted); }
+.prep { margin-top: 18px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: 18px; background: white; }
+.prep p { margin-top: 8px; color: var(--muted); max-width: 75ch; }
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.notes label { display: grid; gap: 5px; font-weight: 650; }
+textarea { width: 100%; min-height: 80px; padding: 10px; resize: vertical; font: inherit; font-weight: 400; color: var(--ink); background: #fbfcfe; border: 1px solid #adb8ce; border-radius: 9px; }
+textarea:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+button { font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 9px; background: white; color: var(--ink); }
+.primary { background: var(--accent); border-color: var(--accent); color: white; }
+button:disabled { opacity: .56; cursor: default; }
+[hidden] { display: none !important; }
+#speaking h2:focus { outline: none; }
+.cues { margin: 12px 0 0; padding-left: 24px; }
+.cues li { padding-block: 4px; }
+.cues span { display: block; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  main { width: calc(100% - 24px); margin-top: 12px; }
+  .offers, .notes { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="hero-top">
+      <span class="eyebrow">A2 Key Speaking · Student role card</span>
+      <span class="deadline">Choose a club today</span>
+    </div>
+    <h1>Lea’s choice</h1>
+    <p>You’re Lea. You want to spend more time with your best friend, but you’d also love to learn to make films. Both school clubs meet on Friday, so you can only join one.</p>
+  </header>
+
+  <fieldset>
+    <legend>Which club will you join?</legend>
+    <div class="offers">
+      <label class="offer">
+        <span class="offer-top"><span class="letter" aria-hidden="true">A</span><input type="radio" name="offer" value="A" aria-labelledby="title-a" aria-describedby="copy-a"></span>
+        <strong class="offer-title" id="title-a">Art club</strong>
+        <span class="offer-copy" id="copy-a">Your best friend goes to this club. You can draw together and make posters for school. But you won’t learn to make films.</span>
+      </label>
+      <label class="offer">
+        <span class="offer-top"><span class="letter" aria-hidden="true">B</span><input type="radio" name="offer" value="B" aria-labelledby="title-b" aria-describedby="copy-b"></span>
+        <strong class="offer-title" id="title-b">Film club</strong>
+        <span class="offer-copy" id="copy-b">You can learn to use a camera and make a short film. But your best friend is in the art club, so you won’t spend Friday afternoons together.</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <section class="prep" id="planning" aria-labelledby="planning-title">
+    <h2 id="planning-title">Plan what to say</h2>
+    <p>Choose a club, then talk for about 30 seconds. You can write a few words to help you remember your ideas.</p>
+    <div class="notes">
+      <label>What’s most important to you?<textarea placeholder="A few words about your reason"></textarea></label>
+      <label>What will you miss?<textarea placeholder="A few words about what you’ll miss"></textarea></label>
+      <label>Why is that OK for you?<textarea placeholder="A few words about why it’s OK"></textarea></label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="start" disabled>Start speaking</button>
+    </div>
+  </section>
+
+  <section class="prep" id="speaking" aria-labelledby="speaking-title" hidden>
+    <h2 id="speaking-title" tabindex="-1">Speak as Lea</h2>
+    <p id="decision"></p>
+    <ol class="cues">
+      <li><strong>What’s most important to you?</strong> <em>I’d like to join … because …</em><span></span></li>
+      <li><strong>What will you miss?</strong> <em>But I won’t be able to …</em><span></span></li>
+      <li><strong>Why is that OK for you?</strong> <em>That’s OK because …</em><span></span></li>
+    </ol>
+    <p><strong>Ask your partner</strong> Which club would you choose? Why?</p>
+    <div class="actions"><button id="back">Back to notes</button></div>
+  </section>
+</main>
+<script>
+const choices = Array.from(document.querySelectorAll('input[name="offer"]'));
+const planning = document.querySelector('#planning');
+const speaking = document.querySelector('#speaking');
+const start = document.querySelector('#start');
+const notes = Array.from(document.querySelectorAll('textarea'));
+const cues = document.querySelectorAll('.cues span');
+
+function updateChoice() {
+  const selected = choices.find(choice => choice.checked);
+  start.disabled = !selected;
+  if (selected) {
+    const title = document.getElementById(selected.getAttribute('aria-labelledby')).textContent;
+    document.querySelector('#decision').textContent = `Choice ${selected.value} · ${title}`;
+  }
+}
+
+choices.forEach(choice => choice.addEventListener('change', updateChoice));
+window.addEventListener('pageshow', updateChoice);
+updateChoice();
+
+start.addEventListener('click', () => {
+  notes.forEach((note, index) => { cues[index].textContent = note.value.trim(); });
+  planning.hidden = true;
+  speaking.hidden = false;
+  document.querySelector('#speaking-title').focus();
+});
+
+document.querySelector('#back').addEventListener('click', () => {
+  speaking.hidden = true;
+  planning.hidden = false;
+  start.focus();
+});
+</script>
+</body>
+</html>
